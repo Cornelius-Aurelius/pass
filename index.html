@@ -467,6 +467,32 @@
   }
 }
 
+
+/* Keep the complete pitch and every decision control reachable on short or narrow screens. */
+@media(max-width:900px){
+  body.playing{height:auto;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+  body.playing .app{height:auto;min-height:100dvh;overflow:visible;padding:8px}
+  body.playing .shell{height:auto;min-height:0;overflow:visible;display:block}
+  body.playing #game.active{display:grid;height:auto;min-height:0;grid-template-rows:auto auto;overflow:visible;gap:8px}
+  body.playing .stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;min-width:0}
+  body.playing .game{display:flex;flex-direction:column;height:auto;min-height:0;overflow:visible;gap:8px}
+  body.playing .side{display:contents}
+  body.playing .instruction{order:1;min-width:0}
+  body.playing .simplePanel{order:5;min-width:0}
+  body.playing .simplePanel:nth-child(2){order:2}
+  body.playing .pitchBox{order:3;display:flex;height:auto;min-height:0;overflow:visible;width:100%;justify-content:center;align-items:start}
+  body.playing .pitch{width:min(100%,430px)!important;height:auto!important;aspect-ratio:9/14;min-height:0;max-height:none!important}
+  body.playing .result{order:4;min-width:0}
+  body.playing .result p{display:block!important;overflow-wrap:anywhere}
+  body.playing .sideActions{order:6;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.playing .sideActions button{min-height:44px}
+  body.playing .miniCue{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  body.playing .cue{overflow-wrap:anywhere;min-width:0}
+}
+@media(max-width:380px){
+ body.playing .app{padding:5px}
+ body.playing .stat span{font-size:.55rem}
+}
 </style>
 </head>
 <body>
